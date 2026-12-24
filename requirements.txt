@@ -1,0 +1,9 @@
+numpy
+pandas>=2.2
+matplotlib
+fastapi
+httpx
+pydantic>=2
+pytest
+# optional, only to serve the API outside tests:
+# uvicorn

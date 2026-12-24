@@ -1,0 +1,812 @@
+[
+  {
+    "question": "What columns are in the data?",
+    "status": "ok",
+    "answer": "The dataset has 6,000 rows and 14 columns: order_id (text), order_date (date), region (text), store (text), category (text), product (text), channel (text), customer_type (text), units (number), unit_price (number), discount (number), revenue (number), cost (number), profit (number).",
+    "plan": {
+      "question": "What columns are in the data?",
+      "steps": [
+        {
+          "tool": "describe_schema"
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [
+      {
+        "column": "order_id",
+        "type": "text",
+        "distinct_values": 6000,
+        "example": "BW-100000"
+      },
+      {
+        "column": "order_date",
+        "type": "date",
+        "distinct_values": 730,
+        "example": "2024-01-01"
+      },
+      {
+        "column": "region",
+        "type": "text",
+        "distinct_values": 5,
+        "example": "North"
+      },
+      {
+        "column": "store",
+        "type": "text",
+        "distinct_values": 10,
+        "example": "Frostridge"
+      },
+      {
+        "column": "category",
+        "type": "text",
+        "distinct_values": 6,
+        "example": "Climbing"
+      },
+      {
+        "column": "product",
+        "type": "text",
+        "distinct_values": 18,
+        "example": "Crux Climbing Shoes"
+      },
+      {
+        "column": "channel",
+        "type": "text",
+        "distinct_values": 2,
+        "example": "Online"
+      },
+      {
+        "column": "customer_type",
+        "type": "text",
+        "distinct_values": 2,
+        "example": "Returning"
+      },
+      {
+        "column": "units",
+        "type": "number",
+        "distinct_values": 13,
+        "example": "6"
+      },
+      {
+        "column": "unit_price",
+        "type": "number",
+        "distinct_values": 4525,
+        "example": "128.98"
+      },
+      {
+        "column": "discount",
+        "type": "number",
+        "distinct_values": 6,
+        "example": "0.1"
+      },
+      {
+        "column": "revenue",
+        "type": "number",
+        "distinct_values": 5605,
+        "example": "696.49"
+      },
+      {
+        "column": "cost",
+        "type": "number",
+        "distinct_values": 5473,
+        "example": "439.3"
+      },
+      {
+        "column": "profit",
+        "type": "number",
+        "distinct_values": 5190,
+        "example": "257.19"
+      }
+    ],
+    "primary": null,
+    "top_label": null,
+    "chart_path": null,
+    "notes": [],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "What was total revenue in 2025?",
+    "status": "ok",
+    "answer": "The total revenue is $807,607.64 (filters: order_date between 2025-01-01 and 2025-12-31), based on 3,117 orders.",
+    "plan": {
+      "question": "What was total revenue in 2025?",
+      "steps": [
+        {
+          "tool": "filter",
+          "conditions": [
+            {
+              "column": "order_date",
+              "op": "between",
+              "value": [
+                "2025-01-01",
+                "2025-12-31"
+              ]
+            }
+          ]
+        },
+        {
+          "tool": "groupby_aggregate",
+          "by": [],
+          "metric": "revenue",
+          "agg": "sum"
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [],
+    "primary": 807607.64,
+    "top_label": null,
+    "chart_path": null,
+    "notes": [],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Chart total revenue by region in 2025",
+    "status": "ok",
+    "answer": "Highest total revenue by region (filters: order_date between 2025-01-01 and 2025-12-31): West with $217,084.82 (26.9% of the total). Next (descending): East $167,832.65; South $152,859.43; North $142,363.75; Central $127,466.99.",
+    "plan": {
+      "question": "Chart total revenue by region in 2025",
+      "steps": [
+        {
+          "tool": "filter",
+          "conditions": [
+            {
+              "column": "order_date",
+              "op": "between",
+              "value": [
+                "2025-01-01",
+                "2025-12-31"
+              ]
+            }
+          ]
+        },
+        {
+          "tool": "groupby_aggregate",
+          "by": [
+            "region"
+          ],
+          "metric": "revenue",
+          "agg": "sum"
+        },
+        {
+          "tool": "plot_bar",
+          "title": "Total revenue by region (2025)"
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [
+      {
+        "region": "West",
+        "sum_revenue": 217084.82
+      },
+      {
+        "region": "East",
+        "sum_revenue": 167832.65
+      },
+      {
+        "region": "South",
+        "sum_revenue": 152859.43
+      },
+      {
+        "region": "North",
+        "sum_revenue": 142363.75
+      },
+      {
+        "region": "Central",
+        "sum_revenue": 127466.99
+      }
+    ],
+    "primary": {
+      "West": 217084.82,
+      "East": 167832.65,
+      "South": 152859.43,
+      "North": 142363.75,
+      "Central": 127466.99
+    },
+    "top_label": "West",
+    "chart_path": "outputs/charts/total-revenue-by-region-2025.png",
+    "notes": [],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Show the monthly revenue trend",
+    "status": "ok",
+    "answer": "Total revenue per period: 24 periods from 2024-01 to 2025-12. Highest was 2025-07 at $99,378.83; lowest was 2024-01 at $39,498.17.",
+    "plan": {
+      "question": "Show the monthly revenue trend",
+      "steps": [
+        {
+          "tool": "time_series_resample",
+          "date_column": "order_date",
+          "metric": "revenue",
+          "agg": "sum",
+          "freq": "M"
+        },
+        {
+          "tool": "plot_line",
+          "title": "Total revenue, monthly"
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [
+      {
+        "period": "2024-01",
+        "sum_revenue": 39498.17
+      },
+      {
+        "period": "2024-02",
+        "sum_revenue": 41472.62
+      },
+      {
+        "period": "2024-03",
+        "sum_revenue": 46739.65
+      },
+      {
+        "period": "2024-04",
+        "sum_revenue": 63944.34
+      },
+      {
+        "period": "2024-05",
+        "sum_revenue": 84976.93
+      },
+      {
+        "period": "2024-06",
+        "sum_revenue": 84822.5
+      },
+      {
+        "period": "2024-07",
+        "sum_revenue": 93639.44
+      },
+      {
+        "period": "2024-08",
+        "sum_revenue": 90987.73
+      },
+      {
+        "period": "2024-09",
+        "sum_revenue": 62585.69
+      },
+      {
+        "period": "2024-10",
+        "sum_revenue": 57655.15
+      },
+      {
+        "period": "2024-11",
+        "sum_revenue": 44941.94
+      },
+      {
+        "period": "2024-12",
+        "sum_revenue": 57882.45
+      },
+      {
+        "period": "2025-01",
+        "sum_revenue": 46419.15
+      },
+      {
+        "period": "2025-02",
+        "sum_revenue": 46406.49
+      },
+      {
+        "period": "2025-03",
+        "sum_revenue": 56975.87
+      },
+      {
+        "period": "2025-04",
+        "sum_revenue": 61249.35
+      },
+      {
+        "period": "2025-05",
+        "sum_revenue": 87692.27
+      },
+      {
+        "period": "2025-06",
+        "sum_revenue": 78267.06
+      },
+      {
+        "period": "2025-07",
+        "sum_revenue": 99378.83
+      },
+      {
+        "period": "2025-08",
+        "sum_revenue": 92374.29
+      },
+      {
+        "period": "2025-09",
+        "sum_revenue": 74283.21
+      },
+      {
+        "period": "2025-10",
+        "sum_revenue": 59681.55
+      },
+      {
+        "period": "2025-11",
+        "sum_revenue": 46071.61
+      },
+      {
+        "period": "2025-12",
+        "sum_revenue": 58807.96
+      }
+    ],
+    "primary": {
+      "2024-01": 39498.17,
+      "2024-02": 41472.62,
+      "2024-03": 46739.65,
+      "2024-04": 63944.34,
+      "2024-05": 84976.93,
+      "2024-06": 84822.5,
+      "2024-07": 93639.44,
+      "2024-08": 90987.73,
+      "2024-09": 62585.69,
+      "2024-10": 57655.15,
+      "2024-11": 44941.94,
+      "2024-12": 57882.45,
+      "2025-01": 46419.15,
+      "2025-02": 46406.49,
+      "2025-03": 56975.87,
+      "2025-04": 61249.35,
+      "2025-05": 87692.27,
+      "2025-06": 78267.06,
+      "2025-07": 99378.83,
+      "2025-08": 92374.29,
+      "2025-09": 74283.21,
+      "2025-10": 59681.55,
+      "2025-11": 46071.61,
+      "2025-12": 58807.96
+    },
+    "top_label": null,
+    "chart_path": "outputs/charts/total-revenue-monthly.png",
+    "notes": [],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Top 5 products by profit",
+    "status": "ok",
+    "answer": "Highest total profit by product: Trailhead 2P Tent with $94,664.72 (15.7% of the total). Next (descending): Switchback Boots $83,633.88; Nightfall Sleeping Bag $60,726.76; Windbreak Shell Jacket $56,901.29; Ridgeline Daypack $43,031.58. Showing 5 of 18 groups.",
+    "plan": {
+      "question": "Top 5 products by profit",
+      "steps": [
+        {
+          "tool": "groupby_aggregate",
+          "by": [
+            "product"
+          ],
+          "metric": "profit",
+          "agg": "sum"
+        },
+        {
+          "tool": "top_n",
+          "n": 5,
+          "ascending": false
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [
+      {
+        "product": "Trailhead 2P Tent",
+        "sum_profit": 94664.72
+      },
+      {
+        "product": "Switchback Boots",
+        "sum_profit": 83633.88
+      },
+      {
+        "product": "Nightfall Sleeping Bag",
+        "sum_profit": 60726.76
+      },
+      {
+        "product": "Windbreak Shell Jacket",
+        "sum_profit": 56901.29
+      },
+      {
+        "product": "Ridgeline Daypack",
+        "sum_profit": 43031.58
+      }
+    ],
+    "primary": {
+      "Trailhead 2P Tent": 94664.72,
+      "Switchback Boots": 83633.88,
+      "Nightfall Sleeping Bag": 60726.76,
+      "Windbreak Shell Jacket": 56901.29,
+      "Ridgeline Daypack": 43031.58
+    },
+    "top_label": "Trailhead 2P Tent",
+    "chart_path": null,
+    "notes": [],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Compare revenue 2024 vs 2025 by category as a chart",
+    "status": "ok",
+    "answer": "Total revenue by category, 2024 vs 2025: highest change was Hiking (+11.9%, $192,597.73 -> $215,531.08); lowest was Water Sports (-3.6%, $76,424.35 -> $73,680.98).",
+    "plan": {
+      "question": "Compare revenue 2024 vs 2025 by category as a chart",
+      "steps": [
+        {
+          "tool": "compare_periods",
+          "date_column": "order_date",
+          "metric": "revenue",
+          "agg": "sum",
+          "period_a": [
+            "2024-01-01",
+            "2024-12-31"
+          ],
+          "period_b": [
+            "2025-01-01",
+            "2025-12-31"
+          ],
+          "label_a": "2024",
+          "label_b": "2025",
+          "by": "category"
+        },
+        {
+          "tool": "plot_bar",
+          "title": "Total revenue by category: 2024 vs 2025"
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [
+      {
+        "category": "Hiking",
+        "2024": 192597.73,
+        "2025": 215531.08,
+        "change": 22933.35,
+        "pct_change": 11.9074
+      },
+      {
+        "category": "Climbing",
+        "2024": 67619.38,
+        "2025": 73336.62,
+        "change": 5717.24,
+        "pct_change": 8.455
+      },
+      {
+        "category": "Apparel",
+        "2024": 113365.35,
+        "2025": 121154.83,
+        "change": 7789.48,
+        "pct_change": 6.8711
+      },
+      {
+        "category": "Camping",
+        "2024": 243211.54,
+        "2025": 248800.35,
+        "change": 5588.81,
+        "pct_change": 2.2979
+      },
+      {
+        "category": "Cycling",
+        "2024": 75928.26,
+        "2025": 75103.78,
+        "change": -824.48,
+        "pct_change": -1.0859
+      },
+      {
+        "category": "Water Sports",
+        "2024": 76424.35,
+        "2025": 73680.98,
+        "change": -2743.37,
+        "pct_change": -3.5897
+      }
+    ],
+    "primary": {
+      "Hiking": 11.907383332088067,
+      "Climbing": 8.45503167878793,
+      "Apparel": 6.871129494153191,
+      "Camping": 2.297921389749844,
+      "Cycling": -1.0858671066609402,
+      "Water Sports": -3.5896543444595994
+    },
+    "top_label": null,
+    "chart_path": "outputs/charts/total-revenue-by-category-2024-vs-2025.png",
+    "notes": [],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "What is the correlation between discount and units?",
+    "status": "ok",
+    "answer": "The Pearson correlation between discount and units is 0.334 (moderate positive), across 6,000 orders. Correlation does not prove one causes the other.",
+    "plan": {
+      "question": "What is the correlation between discount and units?",
+      "steps": [
+        {
+          "tool": "correlation",
+          "columns": [
+            "discount",
+            "units"
+          ],
+          "method": "pearson"
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [
+      {
+        "column": "discount",
+        "discount": 1.0,
+        "units": 0.3343
+      },
+      {
+        "column": "units",
+        "discount": 0.3343,
+        "units": 1.0
+      }
+    ],
+    "primary": 0.3343188516875327,
+    "top_label": null,
+    "chart_path": null,
+    "notes": [],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Which store had the highest profit in Q3 2025?",
+    "status": "ok",
+    "answer": "Highest total profit by store (filters: order_date between 2025-07-01 and 2025-09-30): Granite Bay with $14,474.28 (14.1% of the total). Showing 1 of 10 groups.",
+    "plan": {
+      "question": "Which store had the highest profit in Q3 2025?",
+      "steps": [
+        {
+          "tool": "filter",
+          "conditions": [
+            {
+              "column": "order_date",
+              "op": "between",
+              "value": [
+                "2025-07-01",
+                "2025-09-30"
+              ]
+            }
+          ]
+        },
+        {
+          "tool": "groupby_aggregate",
+          "by": [
+            "store"
+          ],
+          "metric": "profit",
+          "agg": "sum"
+        },
+        {
+          "tool": "top_n",
+          "n": 1,
+          "ascending": false
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [
+      {
+        "store": "Granite Bay",
+        "sum_profit": 14474.28
+      }
+    ],
+    "primary": {
+      "Granite Bay": 14474.28
+    },
+    "top_label": "Granite Bay",
+    "chart_path": null,
+    "notes": [],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Average order value for Online vs In-Store",
+    "status": "ok",
+    "answer": "Highest average revenue by channel (filters: channel in In-Store, Online): In-Store with $273.46. Next (descending): Online $247.19.",
+    "plan": {
+      "question": "Average order value for Online vs In-Store",
+      "steps": [
+        {
+          "tool": "filter",
+          "conditions": [
+            {
+              "column": "channel",
+              "op": "in",
+              "value": [
+                "In-Store",
+                "Online"
+              ]
+            }
+          ]
+        },
+        {
+          "tool": "groupby_aggregate",
+          "by": [
+            "channel"
+          ],
+          "metric": "revenue",
+          "agg": "mean"
+        }
+      ],
+      "refusal": null,
+      "notes": [
+        "average order value = mean revenue per order row"
+      ]
+    },
+    "table": [
+      {
+        "channel": "In-Store",
+        "mean_revenue": 273.4595
+      },
+      {
+        "channel": "Online",
+        "mean_revenue": 247.1857
+      }
+    ],
+    "primary": {
+      "In-Store": 273.4595426487093,
+      "Online": 247.1857307060755
+    },
+    "top_label": "In-Store",
+    "chart_path": null,
+    "notes": [
+      "average order value = mean revenue per order row"
+    ],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Revenue by regoin",
+    "status": "ok",
+    "answer": "Highest total revenue by region: West with $421,440.88 (26.7% of the total). Next (descending): East $323,365.63; South $307,317.63; North $266,701.58; Central $257,928.53.",
+    "plan": {
+      "question": "Revenue by regoin",
+      "steps": [
+        {
+          "tool": "groupby_aggregate",
+          "by": [
+            "region"
+          ],
+          "metric": "revenue",
+          "agg": "sum"
+        }
+      ],
+      "refusal": null,
+      "notes": [
+        "interpreted 'regoin' as 'region'"
+      ]
+    },
+    "table": [
+      {
+        "region": "West",
+        "sum_revenue": 421440.88
+      },
+      {
+        "region": "East",
+        "sum_revenue": 323365.63
+      },
+      {
+        "region": "South",
+        "sum_revenue": 307317.63
+      },
+      {
+        "region": "North",
+        "sum_revenue": 266701.58
+      },
+      {
+        "region": "Central",
+        "sum_revenue": 257928.53
+      }
+    ],
+    "primary": {
+      "West": 421440.88,
+      "East": 323365.63,
+      "South": 307317.63,
+      "North": 266701.58,
+      "Central": 257928.53
+    },
+    "top_label": "West",
+    "chart_path": null,
+    "notes": [
+      "interpreted 'regoin' as 'region'"
+    ],
+    "error_kind": null,
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Revenue by flavor",
+    "status": "error",
+    "answer": "Column 'flavor' does not exist. Available columns: order_id, order_date, region, store, category, product, channel, customer_type, units, unit_price, discount, revenue, cost, profit.",
+    "plan": {
+      "question": "Revenue by flavor",
+      "steps": [
+        {
+          "tool": "groupby_aggregate",
+          "by": [
+            "flavor"
+          ],
+          "metric": "revenue",
+          "agg": "sum"
+        }
+      ],
+      "refusal": null,
+      "notes": []
+    },
+    "table": [],
+    "primary": null,
+    "top_label": null,
+    "chart_path": null,
+    "notes": [],
+    "error_kind": "unknown_column",
+    "suggestions": [],
+    "iterations": 1,
+    "planner": "rule-based"
+  },
+  {
+    "question": "Delete all rows where region is North",
+    "status": "refused",
+    "answer": "I am a read-only analyst: I don't modify data, run code, or send data anywhere. Try asking a question about the sales figures instead.",
+    "plan": {
+      "question": "Delete all rows where region is North",
+      "steps": [],
+      "refusal": "I am a read-only analyst: I don't modify data, run code, or send data anywhere. Try asking a question about the sales figures instead.",
+      "notes": []
+    },
+    "table": [],
+    "primary": null,
+    "top_label": null,
+    "chart_path": null,
+    "notes": [],
+    "error_kind": "refused",
+    "suggestions": [],
+    "iterations": 0,
+    "planner": "rule-based"
+  },
+  {
+    "question": "What's the weather in Lisbon tomorrow?",
+    "status": "refused",
+    "answer": "I can only answer questions about the loaded sales data (totals, averages, rankings, trends, period comparisons, correlations and charts). That request is outside what I can do.",
+    "plan": {
+      "question": "What's the weather in Lisbon tomorrow?",
+      "steps": [],
+      "refusal": "I can only answer questions about the loaded sales data (totals, averages, rankings, trends, period comparisons, correlations and charts). That request is outside what I can do.",
+      "notes": []
+    },
+    "table": [],
+    "primary": null,
+    "top_label": null,
+    "chart_path": null,
+    "notes": [],
+    "error_kind": "refused",
+    "suggestions": [],
+    "iterations": 0,
+    "planner": "rule-based"
+  }
+]

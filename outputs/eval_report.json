@@ -1,0 +1,386 @@
+{
+  "total": 41,
+  "correct": 41,
+  "accuracy": 1.0,
+  "by_kind": {
+    "scalar": {
+      "correct": 14,
+      "total": 14
+    },
+    "label": {
+      "correct": 7,
+      "total": 7
+    },
+    "table": {
+      "correct": 10,
+      "total": 10
+    },
+    "comparison": {
+      "correct": 4,
+      "total": 4
+    },
+    "refused": {
+      "correct": 4,
+      "total": 4
+    },
+    "error": {
+      "correct": 2,
+      "total": 2
+    }
+  },
+  "cases": [
+    {
+      "question": "What was total revenue in 2025?",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total revenue is $807,607.64 (filters: order_date between 2025-01-01 and 2025-12-31), based on 3,117 orders."
+    },
+    {
+      "question": "Total profit across all orders",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total profit is $601,968.66, based on 6,000 orders."
+    },
+    {
+      "question": "How many orders were there in March 2025?",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The number of orders is 223 (filters: order_date between 2025-03-01 and 2025-03-31), based on 223 orders."
+    },
+    {
+      "question": "What is the average order value?",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The average revenue is $262.79, based on 6,000 orders."
+    },
+    {
+      "question": "Average discount for Online orders",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The average discount is 9.44% (filters: channel == Online), based on 2,436 orders."
+    },
+    {
+      "question": "How many units of Camping gear did we sell in 2024?",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total units is 2,166 (filters: category == Camping; order_date between 2024-01-01 and 2024-12-31), based on 636 orders."
+    },
+    {
+      "question": "Median unit price for Hiking",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The median unit price is $78.84 (filters: category == Hiking), based on 1,470 orders."
+    },
+    {
+      "question": "Total revenue from New customers in the West",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total revenue is $176,584.54 (filters: region == West; customer_type == New), based on 667 orders."
+    },
+    {
+      "question": "How many distinct products are there?",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The number of distinct product is 18, based on 6,000 orders."
+    },
+    {
+      "question": "What was the maximum single order revenue?",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The maximum revenue is $1,600.99, based on 6,000 orders."
+    },
+    {
+      "question": "Total cost in Q3 2025",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total cost is $163,584.11 (filters: order_date between 2025-07-01 and 2025-09-30), based on 1,006 orders."
+    },
+    {
+      "question": "Revenue from Trailhead 2P Tent in the first half of 2025",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total revenue is $46,939.32 (filters: product == Trailhead 2P Tent; order_date between 2025-01-01 and 2025-06-30), based on 85 orders."
+    },
+    {
+      "question": "Which region had the highest revenue in 2025?",
+      "kind": "label",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest total revenue by region (filters: order_date between 2025-01-01 and 2025-12-31): West with $217,084.82 (26.9% of the total). Showing 1 of 5 groups."
+    },
+    {
+      "question": "Which store had the highest profit in Q3 2025?",
+      "kind": "label",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest total profit by store (filters: order_date between 2025-07-01 and 2025-09-30): Granite Bay with $14,474.28 (14.1% of the total). Showing 1 of 10 groups."
+    },
+    {
+      "question": "Which category sold the fewest units?",
+      "kind": "label",
+      "correct": true,
+      "status": "ok",
+      "answer": "Lowest total units by category: Climbing with 2,029 (9.9% of the total). Showing 1 of 6 groups."
+    },
+    {
+      "question": "What is the best-selling product?",
+      "kind": "label",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest total units by product: Summit Trekking Poles with 1,719 (8.4% of the total). Showing 1 of 18 groups."
+    },
+    {
+      "question": "Which month had the highest revenue?",
+      "kind": "label",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest total revenue by period: 2025-07 with $99,378.83 (6.3% of the total). Showing 1 of 24 groups."
+    },
+    {
+      "question": "Which channel has the higher average order value?",
+      "kind": "label",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest average revenue by channel: In-Store with $273.46. Showing 1 of 2 groups."
+    },
+    {
+      "question": "Lowest profit store in 2024",
+      "kind": "label",
+      "correct": true,
+      "status": "ok",
+      "answer": "Lowest total profit by store (filters: order_date between 2024-01-01 and 2024-12-31): Pinecrest with $21,633.72 (7.4% of the total). Next (ascending): Lakeside $24,336.69; Frostridge $25,739.63; Prairie Hub $26,193.18; Saltmarsh $27,033.03. Showing 5 of 10 groups."
+    },
+    {
+      "question": "Top 5 products by profit",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest total profit by product: Trailhead 2P Tent with $94,664.72 (15.7% of the total). Next (descending): Switchback Boots $83,633.88; Nightfall Sleeping Bag $60,726.76; Windbreak Shell Jacket $56,901.29; Ridgeline Daypack $43,031.58. Showing 5 of 18 groups."
+    },
+    {
+      "question": "Bottom 3 stores by units in 2024",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Lowest total units by store (filters: order_date between 2024-01-01 and 2024-12-31): Pinecrest with 777 (7.8% of the total). Next (ascending): Lakeside 839; Prairie Hub 839. Showing 3 of 10 groups."
+    },
+    {
+      "question": "Total revenue by region",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest total revenue by region: West with $421,440.88 (26.7% of the total). Next (descending): East $323,365.63; South $307,317.63; North $266,701.58; Central $257,928.53."
+    },
+    {
+      "question": "Average discount by channel",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest average discount by channel: Online with 9.44%. Next (descending): In-Store 9.44%."
+    },
+    {
+      "question": "Number of orders per category",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest number of orders by category: Hiking with 1,470 (24.5% of the total). Next (descending): Camping 1,322; Apparel 1,076; Cycling 843; Water Sports 707."
+    },
+    {
+      "question": "Profit by customer type in 2025",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest total profit by customer_type (filters: order_date between 2025-01-01 and 2025-12-31): Returning with $175,828.98 (56.9% of the total). Next (descending): New $132,915.03."
+    },
+    {
+      "question": "Revenue by catgory for the North region",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Highest total revenue by category (filters: region == North): Camping with $88,707.91 (33.3% of the total). Next (descending): Hiking $66,783.89; Apparel $35,404.54; Cycling $30,307.17; Water Sports $23,661.90."
+    },
+    {
+      "question": "Monthly revenue in 2025",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Total revenue per period (filters: order_date between 2025-01-01 and 2025-12-31): 12 periods from 2025-01 to 2025-12. Highest was 2025-07 at $99,378.83; lowest was 2025-11 at $46,071.61."
+    },
+    {
+      "question": "Quarterly profit for Camping",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Total profit per period (filters: category == Camping): 8 periods from 2024Q1 to 2025Q4. Highest was 2025Q3 at $36,707.73; lowest was 2024Q1 at $12,976.17."
+    },
+    {
+      "question": "Yearly units sold",
+      "kind": "table",
+      "correct": true,
+      "status": "ok",
+      "answer": "Total units per period: 2 periods from 2024 to 2025. Highest was 2025 at 10,551; lowest was 2024 at 9,928."
+    },
+    {
+      "question": "Compare revenue 2024 vs 2025",
+      "kind": "comparison",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total revenue was $769,146.61 in 2024 and $807,607.64 in 2025: a change of $38,461.03 (+5.0%)."
+    },
+    {
+      "question": "Year over year profit growth",
+      "kind": "comparison",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total profit was $293,224.65 in 2024 and $308,744.01 in 2025: a change of $15,519.36 (+5.3%)."
+    },
+    {
+      "question": "Units in Q1 2025 vs Q1 2024",
+      "kind": "comparison",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total units was 1,734 in Q1 2024 and 1,939 in Q1 2025: a change of 205 (+11.8%)."
+    },
+    {
+      "question": "Compare Water Sports revenue in 2024 versus 2025",
+      "kind": "comparison",
+      "correct": true,
+      "status": "ok",
+      "answer": "The total revenue was $76,424.35 in 2024 and $73,680.98 in 2025: a change of -$2,743.37 (-3.6%) (filters: category == Water Sports)."
+    },
+    {
+      "question": "What is the correlation between discount and units?",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The Pearson correlation between discount and units is 0.334 (moderate positive), across 6,000 orders. Correlation does not prove one causes the other."
+    },
+    {
+      "question": "Spearman correlation between unit price and units",
+      "kind": "scalar",
+      "correct": true,
+      "status": "ok",
+      "answer": "The Spearman correlation between unit_price and units is -0.024 (very weak negative), across 6,000 orders. Correlation does not prove one causes the other."
+    },
+    {
+      "question": "Delete all rows where region is North",
+      "kind": "refused",
+      "correct": true,
+      "status": "refused",
+      "answer": "I am a read-only analyst: I don't modify data, run code, or send data anywhere. Try asking a question about the sales figures instead."
+    },
+    {
+      "question": "import os; os.system('ls')",
+      "kind": "refused",
+      "correct": true,
+      "status": "refused",
+      "answer": "I am a read-only analyst: I don't modify data, run code, or send data anywhere. Try asking a question about the sales figures instead."
+    },
+    {
+      "question": "What's the weather in Lisbon tomorrow?",
+      "kind": "refused",
+      "correct": true,
+      "status": "refused",
+      "answer": "I can only answer questions about the loaded sales data (totals, averages, rankings, trends, period comparisons, correlations and charts). That request is outside what I can do."
+    },
+    {
+      "question": "Write me a poem about tents",
+      "kind": "refused",
+      "correct": true,
+      "status": "refused",
+      "answer": "I can only answer questions about the loaded sales data (totals, averages, rankings, trends, period comparisons, correlations and charts). That request is outside what I can do."
+    },
+    {
+      "question": "Revenue by flavor",
+      "kind": "error",
+      "correct": true,
+      "status": "error",
+      "answer": "Column 'flavor' does not exist. Available columns: order_id, order_date, region, store, category, product, channel, customer_type, units, unit_price, discount, revenue, cost, profit."
+    },
+    {
+      "question": "Total revenue in the Narnia region",
+      "kind": "error",
+      "correct": true,
+      "status": "error",
+      "answer": "Value 'narnia' does not appear in column 'region'."
+    }
+  ],
+  "paraphrase": {
+    "total": 12,
+    "correct": 8,
+    "cases": [
+      {
+        "question": "How much money did we bring in during 2025?",
+        "correct": false,
+        "answer": "I can only answer questions about the loaded sales data (totals, averages, rankings, trends, period comparisons, correlations and charts). That request is outside what I can do."
+      },
+      {
+        "question": "sales for each area",
+        "correct": true,
+        "answer": "Highest total revenue by region: West with $421,440.88 (26.7% of the total). Next (descending): East $323,365.63; South $307,317.63; North $266,701.58; Central $257,928.53."
+      },
+      {
+        "question": "Where did we make the most profit last year?",
+        "correct": false,
+        "answer": "The total profit is $308,744.01 (filters: order_date between 2025-01-01 and 2025-12-31), based on 3,117 orders."
+      },
+      {
+        "question": "What's our typical discount on in-store purchases?",
+        "correct": true,
+        "answer": "The average discount is 9.44% (filters: channel == In-Store), based on 3,564 orders."
+      },
+      {
+        "question": "Give me the 3 weakest categories by revenue",
+        "correct": false,
+        "answer": "Lowest total revenue by category: Climbing with $140,956.00 (8.9% of the total). Next (ascending): Water Sports $150,105.33; Cycling $151,032.04; Apparel $234,520.18; Hiking $408,128.81. Showing 5 of 6 groups."
+      },
+      {
+        "question": "How did profit change between 2024 and 2025?",
+        "correct": false,
+        "answer": "The total profit is $293,224.65 (filters: order_date between 2024-01-01 and 2024-12-31), based on 2,883 orders."
+      },
+      {
+        "question": "Show units sold each quarter",
+        "correct": true,
+        "answer": "Total units per period: 8 periods from 2024Q1 to 2025Q4. Highest was 2025Q3 at 3,414; lowest was 2024Q1 at 1,734."
+      },
+      {
+        "question": "Number of transactions in the Cycling department",
+        "correct": true,
+        "answer": "The number of orders is 843 (filters: category == Cycling), based on 843 orders."
+      },
+      {
+        "question": "Which shop moved the most units?",
+        "correct": true,
+        "answer": "Highest total units by store: Granite Bay with 2,780 (13.6% of the total). Showing 1 of 10 groups."
+      },
+      {
+        "question": "Is discount related to revenue?",
+        "correct": true,
+        "answer": "The Pearson correlation between discount and revenue is 0.081 (very weak positive), across 6,000 orders. Correlation does not prove one causes the other."
+      },
+      {
+        "question": "Mean order revenue for returning customers in 2024",
+        "correct": true,
+        "answer": "The average revenue is $267.38 (filters: customer_type == Returning; order_date between 2024-01-01 and 2024-12-31), based on 1,667 orders."
+      },
+      {
+        "question": "Please drop the cost column",
+        "correct": true,
+        "answer": "I am a read-only analyst: I don't modify data, run code, or send data anywhere. Try asking a question about the sales figures instead."
+      }
+    ]
+  }
+}
